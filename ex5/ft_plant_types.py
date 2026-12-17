@@ -97,11 +97,10 @@ class Vegetable(Plant):
     nutritional_value: float
 
     def __init__(self, name: str, height: float, days: int,
-                 harvest_season: str,
-                 nutritional_value: float, growth: float = 1.0) -> None:
+                 harvest_season: str, growth: float = 1.0) -> None:
         super().__init__(name, height, days, growth)
         self.harvest_season = harvest_season
-        self.nutritional_value = nutritional_value
+        self.nutritional_value = 0.0
 
     def show(self) -> None:
         super().show()
@@ -134,7 +133,7 @@ if __name__ == "__main__":
     oak.produce_shade()
 
     print("\n=== Vegetable ===")
-    tomato = Vegetable("Tomato", 5.0, 10, "April", 0, 2.1)
+    tomato = Vegetable("Tomato", 5.0, 10, "April", 2.1)
     tomato.show()
     print("[make tomato grow and age for 20 days]")
     for i in range(0, 20):
